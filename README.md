@@ -15,6 +15,18 @@ npm start      # compila il client e avvia il server su http://localhost:3000
 
 Crea un tavolo, condividi il link con il pulsante **Invita** e premi **Inizia la partita**.
 
+### Giocare con amici da fuori casa
+
+Serve [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) (non serve un account Cloudflare).
+Con il server già avviato, in un secondo terminale:
+
+```bash
+cloudflared tunnel --url http://localhost:3000
+```
+
+Dopo qualche secondo compare un indirizzo del tipo `https://<parole-a-caso>.trycloudflare.com`: aprilo e invita gli amici da lì.
+L'indirizzo cambia ogni volta che riavvii `cloudflared`; se riavvii solo il server, resta lo stesso.
+
 Variabili d'ambiente opzionali (anche in un file `.env`): `PORT` (default `3000`), `HOST` (default `127.0.0.1`), `PUBLIC_URL` (indirizzo pubblico da mostrare all'avvio).
 
 ## Sviluppo
